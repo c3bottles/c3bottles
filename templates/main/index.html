@@ -3,7 +3,7 @@
 {% block content %}
     {% if not config.get('MAP_SOURCE') %}
     <div class="alert alert-danger">
-        <strong>{{ _("Warning!") }}</strong> {{ _("The map source has not been configured. Large parts of c3bottles will not work correctly.") }}
+        <strong>{{ _("Warning!") }}</strong> {{ _("The map source has not been configured. Large parts of c3pfand will not work correctly.") }}
     </div>
     {% endif %}
     {% if config.get('NO_ANONYMOUS_REPORTING') %}
@@ -12,10 +12,10 @@
     </div>
     {% endif %}
     <div class="jumbotron"><div class="container">
-        <h1 class="display-3"><strong>{{ _("Welcome to %(project)s!", project=_("c3bottles")) }}</strong></h1>
+        <h1 class="display-3"><strong>{{ _("Welcome to %(project)s!", project=_("c3pfand")) }}</strong></h1>
 
         <p class="lead">
-            {{ _("%(project)s is the bottle drop and collection management system of your favourite chaos event. You have no idea what that means? Try the links below!", project=_("c3bottles")) }}
+            {{ _("%(project)s is the bottle drop and collection management system of your favourite chaos event. You have no idea what that means? Try the links below!", project=_("c3pfand")) }}
         </p>
 
         <div class="spacer"></div>

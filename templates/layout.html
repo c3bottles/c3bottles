@@ -8,7 +8,7 @@
     <meta name="time" content="{{ g.now.strftime('%s.%f') }}">
     <meta name="endpoint" content="{{ request.endpoint }}" data-api="{{ url_for('api.index') }}" data-token-interval="{{ config.get('WTF_CSRF_TIME_LIMIT', 3600) }}" data-img="{{ url_for('static', filename='img') }}">
     <meta name="map-source" content="{{ map_source.json() }}">
-    <title>{{ _("c3bottles") }}{% if title %} - {{ title }}{% endif %}</title>
+    <title>{{ _("c3pfand") }}{% if title %} - {{ title }}{% endif %}</title>
     <link href="{{ url_for('static', filename='lib/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='lib/css/bootstrap-select.min.css') }}" rel="stylesheet">
     <link href="{{ url_for('static', filename='lib/css/fontawesome/all.min.css') }}" rel="stylesheet">
@@ -17,6 +17,7 @@
 {% block header %}{% endblock %}
 </head>
 <body>
+<a href="https://chaos.social/@c3pfand" rel="me" style="display:none"></a>
 {% include 'navbar.html' %}
 {% block replacement %}
 <div class="container">
