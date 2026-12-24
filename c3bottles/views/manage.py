@@ -48,6 +48,7 @@ def create(lat: str = None, lng: str = None, level: str = None):
             errors = e.args
     else:
         number = DropPoint.get_next_free_number()
+        number2 = DropPoint.get_next_free_number(500)
 
     if errors is not None:
         error_list = [v for d in errors for v in d.values()]
@@ -59,6 +60,8 @@ def create(lat: str = None, lng: str = None, level: str = None):
     return render_template(
         "manage/create.html",
         number=number,
+        number2=number2,
+        number_choice=request.cookies.get("number_choice"),
         lat=float(lat),
         lng=float(lng),
         level=int(level),

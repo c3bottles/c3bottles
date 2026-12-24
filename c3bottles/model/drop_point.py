@@ -1,6 +1,7 @@
 import json
+from collections.abc import Iterable
 from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional, Union
+from typing import Any
 
 from flask_babel import LazyString, lazy_gettext
 from sqlalchemy import desc
@@ -66,7 +67,7 @@ class DropPoint(db.Model):
             indicate in which part of the creation the error occurred.
         """
 
-        errors: List[Dict[str, LazyString]] = []
+        errors: list[dict[str, LazyString]] = []
 
         try:
             self.number = int(number)
@@ -155,23 +156,23 @@ class DropPoint(db.Model):
         return Category.get(self.category_id)
 
     @property
-    def level(self) -> Optional[int]:
+    def level(self) -> int | None:
         return self.locations[-1].level if self.locations else None
 
     @property
-    def lat(self) -> Optional[float]:
+    def lat(self) -> float | None:
         return self.locations[-1].lat if self.locations else None
 
     @property
-    def lng(self) -> Optional[float]:
+    def lng(self) -> float | None:
         return self.locations[-1].lng if self.locations else None
 
     @property
-    def description(self) -> Optional[Union[str, LazyString]]:
+    def description(self) -> str | LazyString | None:
         return self.locations[-1].description if self.locations else None
 
     @property
-    def description_with_level(self) -> Union[str, LazyString]:
+    def description_with_level(self) -> str | LazyString:
         map_source = app.config.get("MAP_SOURCE", {})
         if len(map_source.get("level_config", [])) > 1:
             return lazy_gettext(
@@ -183,7 +184,7 @@ class DropPoint(db.Model):
             return self.description if self.description else lazy_gettext("somewhere")
 
     @property
-    def location(self) -> Optional[Location]:
+    def location(self) -> Location | None:
         return self.locations[-1] if self.locations else None
 
     @property
@@ -228,14 +229,14 @@ class DropPoint(db.Model):
         self._last_state = state
 
     @property
-    def last_report(self) -> Optional[Report]:
+    def last_report(self) -> Report | None:
         """
         Get the last report of a drop point.
         """
         return self.reports.order_by(Report.time.desc()).first()
 
     @property
-    def last_visit(self) -> Optional[Visit]:
+    def last_visit(self) -> Visit | None:
         """
         Get the last visit of a drop point.
         """
@@ -262,7 +263,7 @@ class DropPoint(db.Model):
             return self.reports.order_by(Report.time.desc()).all()
 
     @property
-    def history(self) -> Iterable[Dict[str, Any]]:
+    def history(self) -> Iterable[dict[str, Any]]:
         history = []
 
         for visit in self.visits.all():
@@ -361,7 +362,7 @@ class DropPoint(db.Model):
         return round(priority, 2)
 
     @classmethod
-    def get_dp_info(cls, number: int) -> Optional[Dict[str, Any]]:
+    def get_dp_info(cls, number: int) -> dict[str, Any] | None:
         dp = cls.query.get(number)
         if dp is not None:
             return {
@@ -385,7 +386,7 @@ class DropPoint(db.Model):
             return None
 
     @classmethod
-    def get_dp_json(cls, number: int, indent: Optional[int] = 4 if app.debug else None) -> str:
+    def get_dp_json(cls, number: int, indent: int | None = 4 if app.debug else None) -> str:
         """
         Get a JSON string characterizing a drop point.
 
@@ -396,7 +397,7 @@ class DropPoint(db.Model):
 
     @staticmethod
     def get_dps_json(
-        time: datetime = None, indent: Optional[int] = 4 if app.debug else None
+        time: datetime = None, indent: int | None = 4 if app.debug else None
     ) -> str:
         """
         Get drop points as a JSON string.
@@ -426,15 +427,15 @@ class DropPoint(db.Model):
         return json.dumps(ret, indent=indent)
 
     @staticmethod
-    def get_next_free_number() -> int:
+    def get_next_free_number(offset: int = 0) -> int:
         """
         Get the next free drop point number.
         """
-        last = DropPoint.query.order_by(desc(DropPoint.number)).limit(1).first()
+        last = DropPoint.query.filter(DropPoint.number > offset).filter(DropPoint.number <= offset + 500).order_by(desc(DropPoint.number)).limit(1).first()
         if last:
             return last.number + 1
         else:
-            return 1
+            return offset + 1
 
     def __repr__(self) -> str:
         return f"Drop point {self.number} ({'inactive' if self.removed else 'active'})"
