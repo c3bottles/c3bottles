@@ -165,6 +165,7 @@ function initializeMap() {
     attributionControl: true,
     minZoom: mapSource.min_zoom,
     maxZoom: mapSource.max_zoom,
+    maxNativeZoom: mapSource.max_native_zoom,
     maxBounds: mapSource.bounds ? L.GeoJSON.coordsToLatLngs(mapSource.bounds) : undefined,
   };
 
@@ -193,9 +194,10 @@ function initializeMap() {
       },
 
       addLayer(id, title) {
-        this._tileLayers[id] = L.tileLayer(`${mapSource.tileserver + String(id)}/{z}/{x}/{y}.png`, {
+        this._tileLayers[id] = L.tileLayer(mapSource.tileurl ? mapSource.tileurl.replace('__ID__', id) : `${mapSource.tileserver + String(id)}/{z}/{x}/{y}.png`, {
           minZoom: mapSource.min_zoom,
           maxZoom: mapSource.max_zoom,
+          maxNativeZoom: mapSource.max_native_zoom,
           bounds: mapSource.bounds ? L.GeoJSON.coordsToLatLngs(mapSource.bounds) : undefined,
           attribution: mapSource.attribution,
           subdomains: mapSource.tileserver_subdomains,
@@ -266,10 +268,18 @@ function initializeMap() {
       layerControl.addLayer(levels[l][0], String(levels[l][1]));
     }
     layerControl.finalize();
+    layerControl._levelClick({
+      target: {
+        level: levels[0][0],
+      },
+      preventDefault() {},
+      stopPropagation() {}
+    });
   } else {
-    L.tileLayer(`${mapSource.tileserver}{z}/{x}/{y}.png`, {
+    L.tileLayer(mapSource.tileurl ? mapSource.tileurl : mapSource.tileserver + `{z}/{x}/{y}.png`, {
       minZoom: mapSource.min_zoom,
       maxZoom: mapSource.max_zoom,
+      maxNativeZoom: mapSource.max_native_zoom,
       bounds: mapSource.bounds ? L.GeoJSON.coordsToLatLngs(mapSource.bounds) : undefined,
       attribution: mapSource.attribution,
       subdomains: mapSource.tileserver_subdomains,

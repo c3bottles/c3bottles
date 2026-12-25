@@ -19,7 +19,6 @@ RUN apk add -U --no-cache \
     nodejs \
     py3-pip \
     libffi-dev \
-    nodejs \
     npm \
     gcc \
     g++ \

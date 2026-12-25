@@ -22,11 +22,13 @@ class MapSource(metaclass=_MapSourceType):
                 "attribution": cls.get("attribution", ""),
                 "tileserver": cls.get("tileserver", ""),
                 "tileserver_subdomains": cls.get("tileserver_subdomains", []),
+                "tileurl": cls.get("tileurl", ""),
                 "bounds": cls.get("bounds", None),
                 "initial_view": cls.get("initial_view", None),
                 "level_config": cls.get("level_config", None),
                 "min_zoom": cls.get("min_zoom", 0),
-                "max_zoom": cls.get("max_zoom", 0),
+                "max_zoom": cls.get("max_zoom", None),
+                "max_native_zoom": cls.get("max_native_zoom", 0),
                 "simple_crs": cls.get("simple_crs", False),
                 "hack_257px": cls.get("hack_257px", False),
                 "tms": cls.get("tms", False),
@@ -115,11 +117,13 @@ class C3Nav39C3(MapSource):
 
 class C3Nav40C3(MapSource):
     attribution = "Powered by <a href='https://c3nav.de/'>c3nav</a>"
-    tileserver = "https://tiles.40c3.c3nav.de/"
-    min_zoom = 0
-    max_zoom = 5
-    level_config = [[62, -1], [1, 0], [2, 1], [3, 2], [4, 3], [5, 4]]
-    bounds = [[-25.52, -14.87], [323.2, 321.14]]
-    initial_view = {"lat": 180, "lng": 149, "zoom": 2}
+    tileurl = "https://tiles.40c3.c3nav.de/__ID__/{z}/{x}/{y}/0.webp"
+    min_zoom = -2
+    max_zoom = 8
+    max_native_zoom = 5
+    # Z [213, "Z"]
+    level_config = [[2, "0"], [214, "1"], [215, "2"], [216, "3"]]
+    bounds = [[-164.05,-44.02],[836.95,555.98]]
+    initial_view = {"lat": 180, "lng": 149, "zoom": 0}
     simple_crs = True
     hack_257px = True

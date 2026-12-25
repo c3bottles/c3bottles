@@ -5,43 +5,49 @@ services:
       context: .
       dockerfile: Dockerfile
     volumes:
-      - type: volume
-        source: datavolume
-        target: /c3bottles/static
+      # - type: volume
+      #   source: datavolume
+      #   target: /c3bottles/static
       - type: bind
         source: ./config.py
         target: /c3bottles/config.py
     ports:
-     - "9567:9567"
+      - "5000:5000"
+      - "9567:9567"
 
-  web:
-    image: nginx:alpine
-    user: 65534:65534
-    volumes:
-      - type: volume
-        source: datavolume
-        target: /c3bottles/static
-        volume:
-          nocopy: true
-      - type: bind
-        source: ./nginx.conf
-        target: /etc/nginx/nginx.conf
-    ports:
-     - "8000:8000"
+  # web:
+  #   image: nginx:alpine
+  #   user: 65534:65534
+  #   volumes:
+  #     - type: volume
+  #       source: datavolume
+  #       target: /c3bottles/static
+  #       volume:
+  #         nocopy: true
+  #     - type: bind
+  #       source: ./nginx.conf
+  #       target: /etc/nginx/nginx.conf
+  #   ports:
+  #     - "8000:8000"
 
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: postgres
+    volumes:
+      - type: volume
+        source: db
+        target: /var/lib/postgresql
 
-  adminer:
-    image: adminer
-    restart: always
-    ports:
-      - 8080:8080
+  # adminer:
+  #   image: adminer
+  #   restart: always
+  #   ports:
+  #     - 8080:8080
 
 volumes:
-  datavolume: {}
+  # datavolume: {}
+  db: {}
