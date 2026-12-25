@@ -13,9 +13,16 @@ body {
     }
 }
 
-.navbar-brand img {
-    margin-top: -4px;
-    height: 30px;
+@font-face {
+    font-family: "40c3-head";
+    src: url("../fonts/40c3-head.ttf") format("truetype");
+}
+
+.navbar-brand-text {
+    font-family: "40c3-head", sans-serif;
+    font-size: 2.4rem;
+    padding: 0;
+    line-height: 1;
 }
 
 .large-icon {
