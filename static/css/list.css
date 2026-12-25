@@ -2,3 +2,7 @@ table.dataTable thead th {
   position: relative;
   background-image: none !important;
 }
+
+.list-category-select-button[data-category_id=1] {
+  display: none
+}

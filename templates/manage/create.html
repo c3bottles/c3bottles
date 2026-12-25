@@ -53,9 +53,7 @@
                     <label for="category" class="col-sm-4 col-form-label text-right"><strong>{{ _("Category") }}</strong></label>
                     <div class="col-sm-8{{ ' has-error' if 'category' in error_fields }}">
                         <select name="category_id" class="selectpicker form-control">
-                            {% for category in categories %}
-                            <option value="{{ category.category_id }}">{{ category.name }}</option>
-                            {% endfor %}
+                            <option value="0">Bottle Drop Point</option>
                         </select>
                     </div>
                 </div>

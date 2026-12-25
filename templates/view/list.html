@@ -8,12 +8,6 @@
     <link href="{{ url_for('static', filename='css/list.css') }}" rel="stylesheet">
 {% endblock %}
 {% block text %}
-    <div class="btn-group" role="group">
-        <button type="button" class="btn btn-primary list-category-select-button" data-category_id="-1">{{ _("All") }} ({{ total_drop_points }})</button>
-        {% for category in categories %}
-        <button type="button" class="btn btn-light list-category-select-button" data-category_id="{{ category.category_id }}">{{ category.name }} ({{ category|length }})</button>
-        {% endfor %}
-    </div>
     <table class="table table-hover" id="dp_list">
         <thead>
         <tr>

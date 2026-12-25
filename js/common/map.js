@@ -268,13 +268,6 @@ function initializeMap() {
       layerControl.addLayer(levels[l][0], String(levels[l][1]));
     }
     layerControl.finalize();
-    layerControl._levelClick({
-      target: {
-        level: levels[0][0],
-      },
-      preventDefault() {},
-      stopPropagation() {}
-    });
   } else {
     L.tileLayer(mapSource.tileurl ? mapSource.tileurl : mapSource.tileserver + `{z}/{x}/{y}.png`, {
       minZoom: mapSource.min_zoom,

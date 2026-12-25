@@ -122,7 +122,7 @@ class C3Nav40C3(MapSource):
     max_zoom = 8
     max_native_zoom = 5
     # Z [213, "Z"]
-    level_config = [[2, "0"], [214, "1"], [215, "2"], [216, "3"]]
+    level_config = [[2, 0], [214, 1], [215, 2], [216, 3]]
     bounds = [[-164.05,-44.02],[836.95,555.98]]
     initial_view = {"lat": 180, "lng": 149, "zoom": 0}
     simple_crs = True
