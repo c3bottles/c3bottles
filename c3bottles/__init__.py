@@ -86,15 +86,16 @@ app.before_request(set_locale)
 app.jinja_env.trim_blocks = True
 app.jinja_env.lstrip_blocks = True
 
-from c3bottles.views.action import bp as bp_action  # noqa  # isort:skip
-from c3bottles.views.admin import bp as bp_admin  # noqa  # isort:skip
-from c3bottles.views.api import bp as bp_api  # noqa  # isort:skip
-from c3bottles.views.label import bp as bp_label  # noqa  # isort:skip
-from c3bottles.views.main import bp as bp_main  # noqa  # isort:skip
-from c3bottles.views.manage import bp as bp_manage  # noqa  # isort:skip
-from c3bottles.views.statistics import bp as bp_stats  # noqa  # isort:skip
-from c3bottles.views.user import bp as bp_user  # noqa  # isort:skip
-from c3bottles.views.view import bp as bp_view  # noqa  # isort:skip
+from c3bottles.views.action import bp as bp_action  # isort:skip
+from c3bottles.views.admin import bp as bp_admin  # isort:skip
+from c3bottles.views.api import bp as bp_api  # isort:skip
+from c3bottles.views.label import bp as bp_label  # isort:skip
+from c3bottles.views.main import bp as bp_main  # isort:skip
+from c3bottles.views.manage import bp as bp_manage  # isort:skip
+from c3bottles.views.statistics import bp as bp_stats  # isort:skip
+from c3bottles.views.user import bp as bp_user  # isort:skip
+from c3bottles.views.view import bp as bp_view  # isort:skip
+from c3bottles.views.tiles import bp as bp_tiles  # isort:skip
 
 app.register_blueprint(bp_action)
 app.register_blueprint(bp_admin)
@@ -105,3 +106,4 @@ app.register_blueprint(bp_manage)
 app.register_blueprint(bp_stats)
 app.register_blueprint(bp_user)
 app.register_blueprint(bp_view)
+app.register_blueprint(bp_tiles)

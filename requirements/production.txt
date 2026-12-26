@@ -19,3 +19,4 @@ pyPDF2>=1.26.0
 qrcode>=6.1
 werkzeug>=0.16.0
 stringcase>=1.2.0
+requests>=2.34.0
