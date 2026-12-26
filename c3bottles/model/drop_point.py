@@ -175,10 +175,14 @@ class DropPoint(db.Model):
     def description_with_level(self) -> str | LazyString:
         map_source = app.config.get("MAP_SOURCE", {})
         if len(map_source.get("level_config", [])) > 1:
+            if self.level == 10:
+                levelWorkaround = "Z"
+            else:
+                levelWorkaround = str(self.level)
             return lazy_gettext(
-                "%(location)s on level %(level)i",
+                "%(location)s on level %(level)s",
                 location=self.description if self.description else lazy_gettext("somewhere"),
-                level=self.level,
+                level=levelWorkaround,
             )
         else:
             return self.description if self.description else lazy_gettext("somewhere")

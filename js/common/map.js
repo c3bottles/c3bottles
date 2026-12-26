@@ -265,7 +265,7 @@ function initializeMap() {
     const levels = mapSource.level_config;
 
     for (let l = levels.length - 1; l >= 0; l--) {
-      layerControl.addLayer(levels[l][0], String(levels[l][1]));
+      layerControl.addLayer(levels[l][0], levels[l][1] === 10 ? 'Z' : String(levels[l][1]));
     }
     layerControl.finalize();
   } else {

@@ -1,5 +1,4 @@
 from datetime import datetime
-from typing import Dict, List, Union
 
 from flask_babel import LazyString, lazy_gettext
 
@@ -48,7 +47,7 @@ class Location(db.Model):
         lng: float = None,
         level: int = None,
     ):
-        errors: List[Dict[str, LazyString]] = []
+        errors: list[dict[str, LazyString]] = []
 
         if not isinstance(dp, drop_point.DropPoint):
             errors.append({"Location": lazy_gettext("Not given a drop point object.")})
@@ -97,13 +96,18 @@ class Location(db.Model):
         db.session.commit()
 
     @property
-    def description_with_level(self) -> Union[str, LazyString]:
+    def description_with_level(self) -> str | LazyString:
         map_source = app.config.get("MAP_SOURCE", {})
         if len(map_source.get("level_config", [])) > 1:
+            if self.level == 10:
+                levelWorkaround = "Z"
+            else:
+                levelWorkaround = str(self.level)
+
             return lazy_gettext(
-                "%(location)s on level %(level)i",
+                "%(location)s on level %(level)s",
                 location=self.description if self.description else lazy_gettext("somewhere"),
-                level=self.level,
+                level=levelWorkaround,
             )
         else:
             return self.description if self.description else lazy_gettext("somewhere")

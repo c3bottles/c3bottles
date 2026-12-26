@@ -1,3 +1,4 @@
 # remember to update pillow in production.txt as well!
 gunicorn>=19.9.0
+tzdata
 -r production.txt
